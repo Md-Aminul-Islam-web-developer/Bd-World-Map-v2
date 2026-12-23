@@ -1,0 +1,5 @@
+var C='bnmap-v15',CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./font-1.woff2','./font-2.woff2','./font-3.woff2','./font-4.woff2','./font-5.woff2','./font-6.woff2','./app-1.js','./app-2.js','./app-3.js','./app-4.js','./app-5.js','./app-6.js','./mcq-data.js','./mcq.js','./pro.js','./layers.js'];
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:'reload'})}))}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('bnmap-')===0&&n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){var q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+e.respondWith(caches.open(C).then(function(c){return c.match(q,{ignoreSearch:true}).then(function(m){return m||fetch(q)})}))});
